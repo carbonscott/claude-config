@@ -1,0 +1,30 @@
+# Claude Code migration manifest.
+#
+# Tab-separated. Four columns; the fourth is optional.
+#
+#   repo    owner/name on GitHub, or a full clone URL
+#   dest    clone directory, relative to --src-root (default ~/codes)
+#   links   space-separated link specs
+#   flags   comma-separated; currently only "submodules"
+#
+# A link spec is either:
+#   NAME        ->  <dest>/NAME     becomes  <target>/skills/NAME
+#   SRC:DST     ->  <dest>/SRC      becomes  <target>/DST      (SRC of "." is the repo root)
+#
+# Edit a line here rather than editing install.sh.
+
+carbonscott/agent-brakes	agent-brakes	align approval breakdown clarify formalize-plan formalize-plan-delegated handoff latent-demand no-eager no-op
+carbonscott/bridge-skills	bridge-skills	.:skills/bridge-skills
+carbonscott/gh-skills	gh-skills	.:skills/gh-skills
+carbonscott/make-goal	make-goal	.:skills/make-goal
+carbonscott/min-code	min-code	.:skills/min-code
+carbonscott/prompts	prompts	research-code
+carbonscott/review-pr	review-pr	.:skills/review-pr
+carbonscott/annotated-diff	annotated-diff	skills/annotated-diff:skills/annotated-diff
+carbonscott/prv	prv	claude/skills/pr-stories:skills/pr-stories
+carbonscott/dconway	dconway	.:skills/dconway
+carbonscott/agent-persona	agent-persona-skill	.:skills/agent-persona
+carbonscott/basic-english	basic-english	.:skills/basic-english
+carbonscott/colab-compute	colab-compute	.:skills/colab-compute
+carbonscott/marimo-skills	marimo-skills	marimo:skills/marimo	submodules
+carbonscott/claude-output-styles	claude-output-styles	.:output-styles

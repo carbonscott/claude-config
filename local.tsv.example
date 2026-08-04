@@ -1,0 +1,12 @@
+# Per-machine overrides. Copy to local.tsv — that filename is gitignored.
+#
+# Two tab-separated columns: repo (as it appears in manifest.tsv), absolute path.
+#
+# Point a repo at an existing working tree so this machine links to where you
+# actually develop that skill, instead of cloning a second read-only copy.
+# install.sh skips cloning for any repo listed here.
+#
+# Example — a machine where prv and annotated-diff are live projects:
+#
+# carbonscott/prv	/home/you/projects/code-review/prv
+# carbonscott/annotated-diff	/home/you/projects/code-review/annotated-diff

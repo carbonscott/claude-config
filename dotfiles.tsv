@@ -1,0 +1,16 @@
+# Files in this repo that belong in the Claude config directory.
+#
+# Tab-separated: src (in this repo)  dst (relative to --target)  mode
+#
+# mode:
+#   copy     copy the file. Use for anything Claude Code rewrites itself —
+#            a symlink would be destroyed by an atomic write. Run bin/pull.sh
+#            to bring local edits back into this repo.
+#   symlink  symlink into this repo, so edits are tracked with no ceremony.
+#   concat   write <src> followed by <target>/<dst>.local, if that file exists.
+#            Lets machine-specific text stay out of this repo.
+
+settings.json	settings.json	copy
+keybindings.json	keybindings.json	symlink
+statusline-command.sh	statusline-command.sh	symlink
+CLAUDE.md	CLAUDE.md	concat
