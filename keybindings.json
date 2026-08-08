@@ -7,6 +7,13 @@
       "bindings": {
         "ctrl+l": null
       }
+    },
+    {
+      "context": "ModelPicker",
+      "bindings": {
+        "h": "modelPicker:decreaseEffort",
+        "l": "modelPicker:increaseEffort"
+      }
     }
   ]
 }
