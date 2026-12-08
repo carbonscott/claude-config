@@ -64,6 +64,8 @@ UNEXPLAINED=0
 if [ -d "$CC_TARGET/skills" ]; then
   for p in "$CC_TARGET"/skills/*; do
     [ -e "$p" ] || [ -L "$p" ] || continue
+    # skills/synced is Claude Code's own copy of skills synced from the account, not ours
+    [ "$(basename "$p")" = synced ] && continue
     rel="skills/$(basename "$p")"
     found=0
     for c in "${CLAIMED[@]}"; do
