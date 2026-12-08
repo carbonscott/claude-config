@@ -17,7 +17,7 @@ git clone https://github.com/carbonscott/claude-config.git ~/codes/claude-config
 
 | Kind | Where it comes from |
 |---|---|
-| 23 skills | 14 repos, listed in `manifest.tsv` |
+| 35 skills | 24 repos, listed in `manifest.tsv` |
 | 2 output styles | `carbonscott/claude-output-styles`, linked as the whole `output-styles/` directory |
 | 4 config files | `settings.json`, `keybindings.json`, `statusline-command.sh`, `CLAUDE.md` — in this repo |
 | 1 MCP server | `claude-design`, registered by `install.sh` |

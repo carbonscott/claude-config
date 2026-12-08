@@ -27,4 +27,14 @@ carbonscott/agent-persona	agent-persona-skill	.:skills/agent-persona
 carbonscott/basic-english	basic-english	.:skills/basic-english
 carbonscott/colab-compute	colab-compute	.:skills/colab-compute
 carbonscott/marimo-skills	marimo-skills	marimo:skills/marimo	submodules
+carbonscott/deep-plan	deep-plan	.:skills/deep-plan
+carbonscott/guided-review	guided-review	.:skills/guided-review
+carbonscott/make-team	make-team	.:skills/make-team
+carbonscott/tmux-agent-team	tmux-agent-team	.:skills/tmux-agent-team
+carbonscott/proof-report	proof-report	.:skills/proof-report
+carbonscott/be-more-ambitious	be-more-ambitious	.:skills/be-more-ambitious
+carbonscott/agent-devcraft	agent-devcraft	issue-bar proof-ready-pr
+carbonscott/slac-jira-search	slac-jira-search	claude/skills/jira-search:skills/jira-search
+slac-lcls/hutch-resources	hutch-resources	claude/skills/hutch-resources:skills/hutch-resources
+marimo-team/marimo-pair	marimo-pair	skills/marimo-pair:skills/marimo-pair skills/retro-marimo-pair:skills/retro-marimo-pair
 carbonscott/claude-output-styles	claude-output-styles	.:output-styles
