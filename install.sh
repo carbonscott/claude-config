@@ -192,6 +192,14 @@ install_copy() {   # install_copy <src> <dst> <label>
   N_NEW=$((N_NEW+1))
 }
 
+install_seed() {   # install_seed <src> <dst> <label>: copy only when missing
+  local s="$1" d="$2" label="$3"
+  if [ -f "$d" ] && [ ! -L "$d" ]; then
+    ok "$label  ${C_DIM}(kept: this machine's own copy)${C_OFF}"; N_OK=$((N_OK+1)); return 0
+  fi
+  install_copy "$s" "$d" "$label"
+}
+
 install_concat() {   # install_concat <src> <dst> <label>
   local s="$1" d="$2" label="$3" side="$2.local" tmp
   if [ "$DRY" -eq 1 ]; then
@@ -227,6 +235,7 @@ while IFS=$'\t' read -r dsrc ddst dmode; do
   case "$dmode" in
     symlink) place        "$s" "$d" "$ddst" ;;
     copy)    install_copy "$s" "$d" "$ddst" ;;
+    seed)    install_seed "$s" "$d" "$ddst" ;;
     concat)  install_concat "$s" "$d" "$ddst" ;;
     *)       err "$ddst: unknown mode '$dmode' in dotfiles.tsv"; N_ERR=$((N_ERR+1)) ;;
   esac

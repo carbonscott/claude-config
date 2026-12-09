@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copy live config files back into this repo, for the dotfiles installed in
-# "copy" mode. Claude Code rewrites settings.json itself, so it cannot be
+# "copy" or "seed" mode. Claude Code rewrites settings.json itself, so it cannot be
 # symlinked; this is how a deliberate change gets captured for commit.
 set -euo pipefail
 
@@ -15,7 +15,7 @@ for arg in "${@:-}"; do
       cat <<EOF
 Usage: $(basename "$0") [--diff] [--target=DIR]
 
-Copies every dotfile installed in "copy" mode from the live config directory
+Copies every dotfile installed in "copy" or "seed" mode from the live config directory
 back into this repo, then shows you what changed so you can commit it.
 
   --diff   Show the differences and copy nothing.
@@ -30,7 +30,7 @@ CC_TARGET="${CC_TARGET/#\~/$HOME}"
 CHANGED=0
 
 while IFS=$'\t' read -r src dst mode; do
-  [ "$mode" = "copy" ] || continue
+  case "$mode" in copy|seed) ;; *) continue ;; esac
   repo_file="$CC_REPO/$src"
   live_file="$CC_TARGET/$dst"
 

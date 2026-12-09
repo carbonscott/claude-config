@@ -19,7 +19,7 @@ git clone https://github.com/carbonscott/claude-config.git ~/codes/claude-config
 |---|---|
 | 35 skills | 24 repos, listed in `manifest.tsv` |
 | 2 output styles | `carbonscott/claude-output-styles`, linked as the whole `output-styles/` directory |
-| 4 config files | `settings.json`, `keybindings.json`, `statusline-command.sh`, `CLAUDE.md` — in this repo |
+| 4 config files | `settings.json` (a starting copy), `keybindings.json`, `statusline-command.sh`, `CLAUDE.md` — in this repo |
 | 1 MCP server | `claude-design`, registered by `install.sh` |
 
 ## What does not travel
@@ -71,13 +71,15 @@ carbonscott/prv	/home/you/projects/code-review/prv
 
 `install.sh` skips cloning for anything listed there.
 
-### dotfiles.tsv — three install modes
+### dotfiles.tsv — install modes
 
 - **`symlink`** for files Claude Code never rewrites (`keybindings.json`, `statusline-command.sh`).
   Edits are tracked with no ceremony.
-- **`copy`** for `settings.json`, which Claude Code *does* rewrite — a symlink would be destroyed by
-  an atomic write, and every theme toggle would dirty the git tree. `bin/pull.sh` brings deliberate
-  changes back.
+- **`seed`** for `settings.json`, which Claude Code *does* rewrite — a symlink would be destroyed by
+  an atomic write. It is copied only onto a machine that has none; after that it is that machine's
+  own, because settings such as the model or effort level are meant to differ between machines.
+  `bin/pull.sh` brings a deliberate change back, for machines set up later. (`copy` is the same
+  but overwrites on every run, backing the old file up.)
 - **`concat`** for `CLAUDE.md`: the repo's machine-independent base, followed by
   `~/.claude/CLAUDE.md.local` if that file exists. Machine-specific instructions never enter this
   repo. `install.sh` replaces the destination rather than writing through it, so a `CLAUDE.md` that
@@ -106,6 +108,33 @@ Three checks:
 3. Backing repos that are **dirty inside a linked path, or unpushed**. This is the failure that
    looks like nothing is wrong: everything works here, and a fresh clone elsewhere silently
    installs an older version.
+
+## Setting up or syncing another machine
+
+The same block serves a new machine and an existing one. Each step is safe to rerun.
+
+```bash
+# An ssh command does not load ~/.bashrc; without this, claude reads and writes ~/.claude.json
+export CLAUDE_CONFIG_DIR=$HOME/.claude PATH=$HOME/.local/bin:$PATH
+[ -d ~/codes/claude-config/.git ] ||
+  git clone https://github.com/carbonscott/claude-config.git ~/codes/claude-config
+git -C ~/codes/claude-config pull --ff-only
+
+# install.sh clones what is missing but leaves clones that are behind; bring those up first
+awk -F'\t' '!/^#/ && NF >= 2 {print $2}' ~/codes/claude-config/manifest.tsv |
+  while read -r d; do [ -d ~/codes/$d/.git ] && git -C ~/codes/$d pull -q --ff-only; done
+
+# exe.dev VMs ship their own instructions; keep them, as CLAUDE.md.local
+mkdir -p ~/.claude
+[ -e ~/.config/shelley/AGENTS.md ] && [ ! -e ~/.claude/CLAUDE.md.local ] &&
+  ln -s ~/.config/shelley/AGENTS.md ~/.claude/CLAUDE.md.local
+
+~/codes/claude-config/install.sh --dry-run   # what it will do
+~/codes/claude-config/install.sh
+~/codes/claude-config/bin/doctor.sh          # "clean": this machine matches
+```
+
+The shell, vim and tmux side is in the rc repo's `SETUP.md`.
 
 ## Requirements
 
