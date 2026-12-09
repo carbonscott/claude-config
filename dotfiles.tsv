@@ -6,11 +6,15 @@
 #   copy     copy the file. Use for anything Claude Code rewrites itself —
 #            a symlink would be destroyed by an atomic write. Run bin/pull.sh
 #            to bring local edits back into this repo.
+#   seed     copy the file only if the machine has none; after that it is
+#            that machine's own. For files that are meant to differ per
+#            machine, such as settings.json. bin/pull.sh brings a deliberate
+#            change back for machines set up later.
 #   symlink  symlink into this repo, so edits are tracked with no ceremony.
 #   concat   write <src> followed by <target>/<dst>.local, if that file exists.
 #            Lets machine-specific text stay out of this repo.
 
-settings.json	settings.json	copy
+settings.json	settings.json	seed
 keybindings.json	keybindings.json	symlink
 statusline-command.sh	statusline-command.sh	symlink
 CLAUDE.md	CLAUDE.md	concat
